@@ -1,7 +1,4 @@
-<html>
-        <head><title>Downloaded HTML</title></head>
-        <body>
-            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AZP.W</title>
 <style>
 @import url(https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap);
@@ -84,9 +81,8 @@ function base(e){
 const FX={fade:'opacity:0',rise:'opacity:0;translate:0 80px',slide:'opacity:0;translate:-120px 0',zoom:'opacity:0;scale:.3',flip:'opacity:0;rotate:y 90deg',spin:'opacity:0;rotate:-180deg;scale:.4'};
 const CUBE='@keyframes L-flipx{to{transform:perspective(700px) rotateX(360deg)}}@keyframes L-swing{0%,100%{transform:perspective(700px) rotateY(-35deg)}50%{transform:perspective(700px) rotateY(35deg)}}@keyframes L-tumble{to{transform:perspective(700px) rotate3d(1,1,1,360deg)}}@keyframes L-depth{50%{transform:perspective(700px) translateZ(180px)}}@keyframes L-wobble{25%{transform:perspective(700px) rotateX(25deg) rotateY(-25deg)}75%{transform:perspective(700px) rotateX(-25deg) rotateY(25deg)}}'+'@keyframes L-spin{to{transform:rotate(360deg)}}@keyframes L-flip{to{transform:rotateY(360deg)}}@keyframes L-float{50%{transform:translateY(-20px)}}@keyframes L-pulse{50%{transform:scale(1.1)}}'+Object.entries(FX).map(([n,v])=>`@keyframes ${n}{from{${v}}}`).join('')+'.cube{position:relative;transform-style:preserve-3d;animation:spin 8s linear infinite}@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}@media(prefers-reduced-motion:reduce){.cube{animation:none}}';
 document.head.insertAdjacentHTML('beforeend','<style>'+CUBE+'</style>');
-function html(p,noAd){const ad=noAd?'':siteAds();if(p.raw!=null)return ad&&!p.raw.includes('id="azp-ads"')?p.raw.replace(/<\/body>|$/i,m=>ad+m):p.raw;const pages=(p.pages||[null]).map((g,i)=>i===(p.pg||0)?p:g);
- const nav=pages.length>1?'<nav style="text-align:center;padding:8px">'+pages.map((g,i)=>`<button onclick="go(${i})">Page ${i+1}</button> `).join('')+'</nav>':'';
- return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name)}</title><style>body{margin:0;font-family:system-ui}main{position:relative;width:800px;margin:auto;overflow:hidden}main>div{position:absolute}${CUBE}${kcss(pages.flatMap(g=>g.els))}${p.css}</style></head><body>${nav}${pages.map((g,n)=>`<main ${n?'hidden':''} style="height:${+g.h||600}px;background:${esc(g.bg)}">${g.els.map(e=>`<div ${e.href?`data-u="${esc(e.href)}" onclick="location.href=this.dataset.u"`:e.go?`onclick="go(${e.go-1})"`:''} style="${esc(css(e,1))}">${inner(e)}</div>`).join('')}</main>`).join('')}${ad}<script>function fit(){document.querySelectorAll('main').forEach(function(x){x.style.zoom=Math.min(1,document.documentElement.clientWidth/800)})}addEventListener('resize',fit);fit();function go(n){var m=document.querySelectorAll('main');if(m[n])m.forEach(function(x,i){x.hidden=i!==n})}<\/script></body></html>`}
+function html(p){if(p.raw!=null)return p.raw;const pages=(p.pages||[null]).map((g,i)=>i===(p.pg||0)?p:g);
+ return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name)}</title><style>body{margin:0;font-family:system-ui}main{position:relative;width:800px;margin:auto;overflow:hidden}main>div{position:absolute}${CUBE}${kcss(pages.flatMap(g=>g.els))}${p.css}</style></head><body>${pages.map((g,n)=>`<main ${n?'hidden':''} style="height:${+g.h||600}px;background:${esc(g.bg)}">${g.els.map(e=>`<div ${e.href?`data-u="${esc(e.href)}" onclick="location.href=this.dataset.u"`:e.go?`onclick="go(${e.go-1})"`:''} style="${esc(css(e,1))}">${inner(e)}</div>`).join('')}</main>`).join('')}<script>function fit(){document.querySelectorAll('main').forEach(function(x){x.style.zoom=Math.min(1,document.documentElement.clientWidth/800)})}addEventListener('resize',fit);fit();function go(n){var m=document.querySelectorAll('main');if(m[n])m.forEach(function(x,i){x.hidden=i!==n})}<\/script></body></html>`}
 
 function dash(){cur=null;$('chat').hidden=true;$('dash').style.display='block';$('editor').style.display='none';$('visual').style.display='none';$('bar').innerHTML='';
  common($('bar'));list()}
@@ -108,18 +104,10 @@ function showAd(){const top=$('adslot'),low=$('adbottom');top.innerHTML=low.inne
  frame(low,EXTRA_ADS,320,110,1);
  if(adCode())frame(low,adCode(),728,140,1);
 }
-function siteAds(){return `<div id="azp-ads" style="width:100%;text-align:center;clear:both;padding:8px 0">
- <iframe sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" scrolling="no" style="width:320px;max-width:100%;height:58px;border:0;display:block;margin:8px auto" srcdoc="${esc('<body style=&quot;margin:0;text-align:center&quot;>'+B50+'</body>')}"></iframe>
- <iframe sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" scrolling="no" style="width:300px;max-width:100%;height:258px;border:0;display:block;margin:8px auto" srcdoc="${esc('<body style=&quot;margin:0;text-align:center&quot;>'+B250+'</body>')}"></iframe>
- <iframe sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" scrolling="no" style="width:100%;max-width:728px;height:270px;border:0;display:block;margin:8px auto" srcdoc="${esc('<body style=&quot;margin:0;text-align:center&quot;>'+NATIVE+'</body>')}"></iframe>
- <p>${POP_LINK}</p>
- <iframe sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" scrolling="no" style="width:320px;max-width:100%;height:110px;border:0;display:block;margin:8px auto" srcdoc="${esc('<body style=&quot;margin:0;text-align:center&quot;>'+EXTRA_ADS+'</body>')}"></iframe>
- ${adCode()?`<iframe sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="width:100%;max-width:728px;height:140px;border:0;display:block;margin:8px auto" srcdoc="${esc('<body style=&quot;margin:0;text-align:center&quot;>'+adCode()+'</body>')}"></iframe>`:''}
- </div>`}
 function common(b){
  btn('New website',()=>{const n=prompt('Website name','My website');if(n){db.unshift({id:Date.now(),name:n,bg:'#ffffff',css:'',els:[]});save();open_(db[0])}},b);
- btn('? AI create',aiDialog,b);btn('Import HTML',()=>$('file').click(),b);
- btn('?? Ads',()=>{$('dbody').innerHTML='<p>Apna extra ad code paste karein. Save karne ke baad ye AZP.W dashboard, editor aur exported website pages ke ads ke saath dikhaya jayega.</p><textarea id="adc" rows="8"></textarea><button id="ads">Save ad</button>';$('adc').value=adCode();$('ads').onclick=()=>{try{localStorage.setItem('azpw-ad',$('adc').value.trim())}catch(e){alert('Ad save nahi hua.')}dlg.close();showAd()};$('dlg').showModal()},b);
+ btn('✨ AI create',aiDialog,b);btn('Import HTML',()=>$('file').click(),b);
+ btn('📢 Ads',()=>{$('dbody').innerHTML='<p>Apna extra ad code paste karein. Save karne ke baad ye AZP.W dashboard aur editor ke ads ke saath dikhaya jayega.</p><textarea id="adc" rows="8"></textarea><button id="ads">Save ad</button>';$('adc').value=adCode();$('ads').onclick=()=>{try{localStorage.setItem('azpw-ad',$('adc').value.trim())}catch(e){alert('Ad save nahi hua.')}dlg.close();showAd()};$('dlg').showModal()},b);
  btn('Backup',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='azpw-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},b);
  btn('Restore',()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text(),(k,v)=>typeof v==='string'&&!['v','tx','raw','css','t','name'].includes(k)?v.replace(/[<>"]/g,''):v);
   if(!Array.isArray(d)||!d.every(p=>p&&typeof p.name==='string'&&Array.isArray(p.els)))throw 0;d.forEach((p,n)=>p.id=Date.now()+n);db.unshift(...d);save();last('');dash()}catch(e){alert('Ye backup file sahi nahi hai.')}};i.click()},b)}
@@ -135,7 +123,7 @@ function list(){const g=$('grid');g.innerHTML='';
 
 function open_(p){if(cur!==p)$('chat').hidden=true;cur=p;last(p.id);p.pages||=[null];p.pg||=0;p.h||=600;sel=null;hist=[];redo=[];$('visual').style.display=p.raw!=null?'block':'none';if(p.raw!=null){$('dash').style.display='none';$('editor').style.display='none';$('bar').innerHTML='';tools();vdraw();return}
  $('dash').style.display='none';$('editor').style.display='grid';$('bar').innerHTML='';tools();draw()}
-function tools(){const b=$('bar');common(b);btn('Dashboard',()=>{last('');dash()},b);if(cur.raw!=null)btn('?? Chat',toggleChat,b);
+function tools(){const b=$('bar');common(b);btn('Dashboard',()=>{last('');dash()},b);if(cur.raw!=null)btn('💬 Chat',toggleChat,b);
  btn('Undo',()=>step(hist,redo),b);btn('Redo',()=>step(redo,hist),b);if(cur.raw==null){btn('3D view',()=>$('cv').classList.toggle('tilt'),b)}
  btn('Code',code,b);
  btn('Preview',()=>{$('dbody').innerHTML='<p><button id="m">Mobile</button> <button id="d">Desktop</button></p><iframe sandbox="allow-scripts"></iframe>';const f=$('dbody').querySelector('iframe');f.srcdoc=html(cur,1);$('m').onclick=()=>f.style.width='390px';$('d').onclick=()=>f.style.width='100%';$('dlg').showModal()},b);
@@ -166,7 +154,7 @@ function draw(play){if(cur.raw!=null)return vdraw();const cv=$('cv'),nodes=new M
    h.onpointerdown=ev=>{ev.stopPropagation();const w=e.w,t=e.h;drag(h,ev,(dx,dy)=>{e.w=Math.max(30,w+dx);e.h=Math.max(20,t+dy);d.style.width=e.w+'px';d.style.height=e.h+'px'})};d.append(h)}
   cv.append(d)});
  if(play){const t=document.createElement('style');t.textContent=kcss(cur.els);cv.append(t)}
- else if(sel&&picked.length===1&&!sel.lk){const e=sel,d=nodes.get(e),h=document.createElement('b');h.className='grip rot';h.textContent='?';
+ else if(sel&&picked.length===1&&!sel.lk){const e=sel,d=nodes.get(e),h=document.createElement('b');h.className='grip rot';h.textContent='↻';
   h.onpointerdown=ev=>{ev.stopPropagation();const q=d.getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2,sx=ev.clientX,sy=ev.clientY,a=Math.atan2(sy-cy,sx-cx),start=+e.rz||0;
    drag(h,ev,(dx,dy)=>{e.rz=Math.round(start+(Math.atan2(sy+dy-cy,sx+dx-cx)-a)*180/Math.PI);d.style.rotate=e.rz+'deg'})};d.append(h)}
  if(sel&&!play){const n=document.createElement('b');n.className='tag';n.textContent=nameOf(sel);nodes.get(sel).append(n)}
@@ -214,7 +202,7 @@ function props(){const p=$('props');p.innerHTML='';field('Page color',cur,'bg','
  extras(p);
  p.append(document.createElement('br'));
  if(sel.t==='image')btn('Crop photo',()=>crop(sel),p);
- btn('More options ?',ev=>objectMenu(innerWidth/2-100,120),p);
+ btn('More options ⋮',ev=>objectMenu(innerWidth/2-100,120),p);
  btn('Duplicate',()=>{snap();picked=picked.map(e=>({...e,x:e.x+20,y:e.y+20}));cur.els.push(...picked);sel=picked.at(-1);save();draw()},p);
  btn('To front',()=>{snap();cur.els=[...cur.els.filter(e=>!picked.includes(e)),...picked];save();draw()},p);
  btn('Delete',remove,p)}
@@ -222,9 +210,9 @@ function props(){const p=$('props');p.innerHTML='';field('Page color',cur,'bg','
 function pick(p,label,k,opts){const l=document.createElement('label'),o=document.createElement('select');l.textContent=label;
  opts.forEach(([v,t])=>o.add(new Option(t,v)));o.value=sel[k]??opts[0][0];o.onchange=()=>{snap();picked.forEach(e=>e[k]=o.value);save();draw()};p.append(l,o)}
 function extras(p){const same=a=>a.map(x=>[x,x||'none']);
- if(sel.img||sel.t==='image'){const o=sel;btn('?? Photo adjust karein',()=>adjust(o),p);p.prepend(p.lastElementChild)}
+ if(sel.img||sel.t==='image'){const o=sel;btn('🖼 Photo adjust karein',()=>adjust(o),p);p.prepend(p.lastElementChild)}
  const t=document.createElement('b');t.textContent='Selected: '+nameOf(sel);t.style.width='100%';p.prepend(t);
- if(!['text','heading','button'].includes(sel.t)){const o=sel;btn('?? Gallery se photo lagayein',()=>replacePhoto(o),p);p.insertBefore(p.lastElementChild||p.lastChild,t.nextSibling)}
+ if(!['text','heading','button'].includes(sel.t)){const o=sel;btn('📷 Gallery se photo lagayein',()=>replacePhoto(o),p);p.insertBefore(p.lastElementChild||p.lastChild,t.nextSibling)}
  if(!['text','button','heading'].includes(sel.t)){field('Text on object',sel,'tx','text');if(sel.img)btn('Remove photo',()=>{snap();delete sel.img;save();draw()},p)}
  if(sel.t==='cube')pick(p,'Cube turning','sp',[['1','On'],['0','Off']]);
  pick(p,'Moving effect','loop',same(MOVES));
@@ -255,7 +243,7 @@ Object.keys(SH).forEach(n=>btn('Shape: '+n,()=>{snap();sel=make('shape',80,80,14
 const bar2=document.createElement('div');$('wrap').prepend(bar2);
 function openPage(i){Object.assign(cur,cur.pages[i]);cur.pages[i]=null;cur.pg=i;sel=null;save();draw()}
 function goPage(i){if(i===cur.pg)return;cur.pages[cur.pg]={els:cur.els,bg:cur.bg,h:cur.h};openPage(i)}
-function pageBar(){bar2.innerHTML='';cur.pages.forEach((g,i)=>btn((i===cur.pg?'? ':'')+'Page '+(i+1),()=>goPage(i),bar2));
+function pageBar(){bar2.innerHTML='';cur.pages.forEach((g,i)=>btn((i===cur.pg?'● ':'')+'Page '+(i+1),()=>goPage(i),bar2));
  btn('+ Add page',()=>{snap();cur.pages.push({els:[],bg:'#ffffff',h:600});goPage(cur.pages.length-1)},bar2);
  if(cur.pages.length>1)btn('Delete page',()=>{if(!confirm('Delete this page?'))return;snap();cur.pages.splice(cur.pg,1);openPage(0)},bar2)}
 [['Add',/^(Add|Upload)/],['Shapes',/^Shape/],['Templates',/template$/],['Tools',/./]].map(([n,x])=>{const d=document.createElement('details'),m=document.createElement('summary');d.name='lib';m.textContent=n;d.append(m,...[...$('lib').querySelectorAll(':scope>button')].filter(b=>x.test(b.textContent)));return d}).forEach(d=>$('lib').append(d));
@@ -303,10 +291,10 @@ function mixer(apply){$('dbody').innerHTML='<p>Mix colors</p>Color 1 <input type
  $('m2c').onclick=()=>go((a,b,c,g)=>`linear-gradient(${g}deg,${a},${b})`);$('m3c').onclick=()=>go((a,b,c,g)=>`linear-gradient(${g}deg,${a},${b},${c})`);$('mr').onclick=()=>go((a,b,c)=>`radial-gradient(circle,${a},${b},${c})`);$('dlg').showModal()}
 let style=null;const STYLE=['bg','c','s','f','fw','it','al','ds','pc','rad','bd','sd','mix','loop','an'];
 function objectMenu(x,y){const e=sel;if(!e)return;const change=f=>{snap();f();save();draw()};
- menu(x,y,[['3D animation ?',()=>menu(x,y,MOVES.map(m=>[m||'No animation',()=>change(()=>picked.forEach(o=>o.loop=m))]))],
- ['? Add keyframe',()=>change(()=>{(e.kf||=[]).push({x:e.x,y:e.y,rz:+e.rz||0,sc:e.sc||1,op:e.op??100});alert('Keyframe '+e.kf.length+' saved. Move or rotate the object, then add the next one.')})],
+ menu(x,y,[['3D animation ▸',()=>menu(x,y,MOVES.map(m=>[m||'No animation',()=>change(()=>picked.forEach(o=>o.loop=m))]))],
+ ['◆ Add keyframe',()=>change(()=>{(e.kf||=[]).push({x:e.x,y:e.y,rz:+e.rz||0,sc:e.sc||1,op:e.op??100});alert('Keyframe '+e.kf.length+' saved. Move or rotate the object, then add the next one.')})],
  ['Size at keyframe',()=>{const n=+prompt('Scale (1 = normal, 2 = double)',e.sc||1);if(n>0)change(()=>e.sc=n)}],
- e.kf&&['? Play keyframes',()=>draw(true)],
+ e.kf&&['▶ Play keyframes',()=>draw(true)],
  e.kf&&['Animation seconds',()=>{const n=+prompt('Seconds',e.kt||4);if(n>0)change(()=>e.kt=n)}],
  e.kf&&['Clear keyframes',()=>change(()=>delete e.kf)],
  ['Rotate by angle',()=>{const n=prompt('Degrees',e.rz||0);if(n!==null)change(()=>e.rz=+n||0)}],
@@ -366,12 +354,12 @@ $('send').onclick=async()=>{const p=cur,ask=$('cm').value.trim();apiKey=$('ck').
   if(m){snap();if(raw)p.raw=show(m[1].trim());else{const j=JSON.parse(show(m[1].trim()),(k,v)=>typeof v==='string'&&!['v','tx'].includes(k)?v.replace(/[<>"]/g,''):v);if(!Array.isArray(j.els))throw Error('Jawab samajh nahi aaya.');p.els=j.els;p.bg=j.bg||p.bg;p.h=+j.h||p.h;sel=null}}
   p.chat=[...(p.chat||[]),{me:1,t:ask},{t:out.replace(/<site>[\s\S]*<\/site>/,'').trim()||'Ho gaya.'}].slice(-20);save();if(m)draw();$('cm').value='';showChat()}
  catch(x){showChat('Nahi hua: '+x.message)}$('send').disabled=false};
-btn('?? Chat',toggleChat,$('lib'));
+btn('💬 Chat',toggleChat,$('lib'));
 const H=(x,y,w,v,s,c,o)=>make('heading',x,y,w,Math.round(s*1.3*v.split('\n').length),v,{s,c,fw:900,...o,v:v.replace(/\n/g,' ')});
 const P=(x,y,w,v,c,o)=>make('text',x,y,w,60,v,{s:15,c,...o});
 const B=(x,y,v,bg,c,o)=>make('button',x,y,160,46,v,{s:15,bg,c,al:'center',fw:700,rad:30,...o});
 const X=(x,y,w,h,bg,o)=>make('box',x,y,w,h,'',{bg,flat:1,...o});
-const F=(x,y,w,h,o)=>X(x,y,w,h,'#c5c9d6',{tx:'?? Photo',ph:1,rad:12,...o});
+const F=(x,y,w,h,o)=>X(x,y,w,h,'#c5c9d6',{tx:'📷 Photo',ph:1,rad:12,...o});
 const nav=(brand,c)=>[H(30,18,260,brand,22,c),P(420,22,360,'Home    About    Work    Contact',c,{al:'right'})];
 const row=(y,h,titles,c,bg)=>titles.flatMap((t,i)=>[F(40+i*250,y,220,h),P(40+i*250,y+h+10,220,t,c,{al:'center',fw:700,bg})]);
 const TEMPLATES={
@@ -382,7 +370,7 @@ const TEMPLATES={
 'Online Store Sale':['#f7dcc4',820,()=>[...nav('Online Store','#111827'),F(40,90,340,400,{rad:200}),P(430,130,320,'NEW ARRIVALS','#475569',{s:22,al:'center',ls:2}),H(420,175,340,'JUST FOR YOU',48,'#111827',{al:'center'}),X(430,320,320,60,'#111827',{tx:'FOR ONLINE ORDER 30% OFF',c:'#ffffff'}),B(510,420,'Shop now','#f3722c','#ffffff'),...row(540,220,['New item','Best seller','Sale item'],'#111827')]],
 'Photo Gallery':['#ffffff',900,()=>[H(30,20,500,'My Photo Gallery',34,'#111827'),...Array.from({length:12},(_,i)=>F(30+(i%3)*250,100+Math.floor(i/3)*195,235,180,{rad:4,an:'zoom',dl:(i%3)*.15}))]],
 'Link in Bio':['#d2e823',720,()=>[F(325,40,150,150,{rad:200}),H(100,210,600,'A link in bio built for you',34,'#1e3a1a',{al:'center'}),P(200,310,400,'Share everything you create from one page.','#1e3a1a',{al:'center'}),...['Instagram','YouTube','TikTok','My shop','Contact me'].map((t,i)=>B(200,390+i*62,t,'#254f1a','#ffffff',{w:400,an:'rise',dl:i*.1}))]],
-'Copywriter Poster':['#d9d5ca',1100,()=>[F(300,20,420,330,{rad:0,fl:'grayscale'}),H(40,90,250,'YOUR NAME',34,'#111827',{f:'Courier New',rz:-8,bd:2}),F(40,400,340,330,{rad:0,fl:'grayscale'}),H(420,410,340,'MY WORK',34,'#111827',{f:'Courier New',al:'center',bd:2}),P(420,490,330,'Write about your experience and the brands you have helped.','#111827',{f:'Courier New'}),H(100,790,600,'SERVICES I OFFER',34,'#111827',{f:'Courier New',al:'center'}),...['Articles','Media writing','SEO content','Web content'].map((t,i)=>P(100+(i%2)*330,880+Math.floor(i/2)*100,270,'? '+t,'#111827',{f:'Courier New',s:20,fw:700}))]]};
+'Copywriter Poster':['#d9d5ca',1100,()=>[F(300,20,420,330,{rad:0,fl:'grayscale'}),H(40,90,250,'YOUR NAME',34,'#111827',{f:'Courier New',rz:-8,bd:2}),F(40,400,340,330,{rad:0,fl:'grayscale'}),H(420,410,340,'MY WORK',34,'#111827',{f:'Courier New',al:'center',bd:2}),P(420,490,330,'Write about your experience and the brands you have helped.','#111827',{f:'Courier New'}),H(100,790,600,'SERVICES I OFFER',34,'#111827',{f:'Courier New',al:'center'}),...['Articles','Media writing','SEO content','Web content'].map((t,i)=>P(100+(i%2)*330,880+Math.floor(i/2)*100,270,'✱ '+t,'#111827',{f:'Courier New',s:20,fw:700}))]]};
 const tbox=$('lib').querySelectorAll('details')[2];
 Object.entries(TEMPLATES).forEach(([n,[bg,h,els]])=>btn(n,()=>{if(cur.els.length&&!confirm('Replace this page with the template?'))return;snap();cur.els=els();cur.bg=bg;cur.h=h;sel=null;save();draw()},tbox));
 function adjust(e){const o={...e};delete o.k;const f=300/Math.max(e.w,e.h),rad=e.t==='image'?0:(e.rad?e.rad*f:12);
@@ -401,6 +389,3 @@ $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;db.unshift({
 btn('Add WhatsApp button',()=>{const n=(prompt('WhatsApp number country code ke saath (jaise 92300...)')||'').replace(/\D/g,'');if(!n)return;snap();sel=make('button',300,500,220,50,'WhatsApp us',{s:18,bg:'#25d366',c:'#ffffff',al:'center',fw:700,rad:30,href:'https://wa.me/'+n});cur.els.push(sel);save();draw()},$('lib').querySelector('details'));
 showAd();start();
 </script></body></html>
-</pre>
-        </body>
-    </html>
